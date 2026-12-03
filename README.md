@@ -58,7 +58,7 @@ Client-side assets are relative paths, so it serves standalone — no build step
 
 ## Deploy QA & accessibility audit (live URL)
 
-**GINS deploy QA** — served via GitHub Pages (`https://mediawavetechnology.github.io/mwt-holo-presence/`):
+**web-ui deploy QA (live)** — independently verified against the live GitHub Pages URL (GINS deploy QA card pending):
 
 | Check | Result |
 |---|---|
@@ -75,7 +75,7 @@ Client-side assets are relative paths, so it serves standalone — no build step
 | Reduced-motion | respected (media query) |
 | Console asset errors | none (background = navy #0A192F) |
 
-**REN accessibility review** — WCAG 2.1 AA spot checks:
+**web-ui accessibility audit (live)** — WCAG 2.1 AA spot checks (REN accessibility review card pending):
 
 | Criterion | Check | Outcome |
 |---|---|---|
@@ -92,12 +92,12 @@ Client-side assets are relative paths, so it serves standalone — no build step
 | 4.1.2 Name/role/value | buttons, links, img alt, iframe title | pass |
 | 2.3.3 Animation | `prefers-reduced-motion` disables animations | pass |
 
-**Known, documented items (not defects):** the HoloNet map iframe fetches live
-data from `http://127.0.0.1:8787/api/topology`, unreachable on the GitHub Pages
-host. The map therefore renders its embedded snapshot only; the LIVE/stale badge
-appears when a HoloNet map server is reachable. A `window.__MWT_MAP_API_BASE`
-override lets ops point it at the map server. See `assets/holo-network-map.html`
-and `README.md` in the repo.
+**Known, documented items (not defects):** on GitHub Pages the HoloNet iframe
+loads its embedded snapshot (`?snapshot=1`), because the local map server at
+`http://127.0.0.1:8787` is unreachable there. Without the `?snapshot=1` flag the
+map polls `window.__MWT_MAP_API_BASE` (default `127.0.0.1:8787`) and shows LIVE
+when a HoloNet map server is reachable. A `window.__MWT_MAP_API_BASE` override
+lets ops point it at the map server. See `assets/holo-network-map.html`.
 
 ## Deployment
 
