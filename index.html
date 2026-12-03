@@ -8,9 +8,6 @@
   <meta name="theme-color" content="#0A192F">
   <link rel="icon" href="assets/mwt-2026/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/mwt-2026/favicon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -29,7 +26,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-label="Media Wave Technology home">
-        <img src="assets/mwt-2026/logo-wordmark-144.png" alt="Media Wave Technology" width="144" height="66">
+        <img src="assets/mwt-2026/logo-wordmark-144.png" alt="Media Wave Technology" width="128" height="144">
       </a>
       <nav aria-label="Primary" class="site-nav">
         <a href="#portfolio">Portfolio</a>
@@ -38,11 +35,11 @@
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-primary" href="#contact">Book a consultation</a>
+      <a class="btn btn-primary" href="mailto:sales@mediawavetechnology.com?subject=Book%20a%20consultation">Book a consultation</a>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
@@ -62,7 +59,7 @@
             <li>Documentation and SOPs</li>
           </ul>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Book a consultation</a>
+            <a class="btn btn-primary" href="mailto:sales@mediawavetechnology.com?subject=Book%20a%20consultation">Book a consultation</a>
             <a class="btn btn-ghost" href="#portfolio">See VFX assets</a>
           </div>
           <ul class="promises">
@@ -107,9 +104,9 @@
         <h2 id="holo-title">Where the machines are, right now</h2>
         <p class="lead">Network monitoring viewport, produced by MWT Visual Artist. The topology map renders live device and finding data from the local HoloNet map server.</p>
         <div class="map-view">
-          <iframe src="assets/holo-network-map.html" title="MWT HoloNet live topology map"></iframe>
+          <iframe src="assets/holo-network-map.html?snapshot=1" title="MWT HoloNet live topology map"></iframe>
         </div>
-        <p class="map-note">This viewport reads the local HoloNet map server (localhost:8787). When the map server is reachable the header shows a LIVE badge; it reports stale or unavailable otherwise.</p>
+        <p class="map-note">This viewport shows the embedded HoloNet topology snapshot. A HoloNet map server can supply live device data when the page is pointed at it (window.__MWT_MAP_API_BASE); the map header shows LIVE when connected and SNAPSHOT otherwise.</p>
       </div>
     </section>
 
@@ -121,7 +118,7 @@
         <p class="lead">Live, interactive presence cards for the GINS and REN agents. Portrait frames, state selectors and live data HUDs are composed from VFX-rendered assets.</p>
         <div class="presence-grid presence-2">
           <!-- GINS -->
-          <article class="presence-card">
+          <article class="presence-card" id="gins">
             <div class="portrait-wrap">
               <img src="assets/vfx/gins_avatar.png" alt="GINS holo presence portrait" id="gins-portrait" width="200" height="200">
             </div>
@@ -145,7 +142,7 @@
             </div>
           </article>
           <!-- REN -->
-          <article class="presence-card">
+          <article class="presence-card" id="ren">
             <div class="portrait-wrap">
               <img src="assets/vfx/ren_base_1280.png" alt="REN holo presence portrait" id="ren-portrait" width="200" height="200">
             </div>
@@ -247,7 +244,7 @@
         </div>
         <p class="lead" style="text-align:center;max-width:60ch;margin:0 auto 1.5rem">Bring the three tasks people complain about most. We will map where the time and money go, and what it would take to get them back.</p>
         <div class="hero-actions" style="justify-content:center">
-          <a class="btn btn-primary" href="#contact">Book a consultation</a>
+          <a class="btn btn-primary" href="mailto:sales@mediawavetechnology.com?subject=Book%20a%20consultation">Book a consultation</a>
           <a class="btn btn-ghost" href="mailto:sales@mediawavetechnology.com">Email sales@</a>
         </div>
       </div>
@@ -262,7 +259,7 @@
       </div>
       <div class="footer-right">
         <p style="margin:0"><a href="mailto:sales@mediawavetechnology.com">sales@mediawavetechnology.com</a></p>
-        <p style="margin:.3rem 0 0"><a href="/privacy/">Privacy Policy</a> · <a href="/sms-terms/">SMS Terms</a></p>
+        <p style="margin:.3rem 0 0"><a href="https://mediawavetechnology.com/privacy/">Privacy Policy</a> · <a href="https://mediawavetechnology.com/sms-terms/">SMS Terms</a></p>
       </div>
     </div>
   </footer>

@@ -22,7 +22,8 @@
   --white: #FFFFFF;
   --ink: #F7E8F0;
   --ink-muted: #B8AC96;
-  --ink-faint: #8A7F6E;
+  --ink-faint: #968B77;
+  --ink-faint-cream: #6F6455;
 
   --gold: #D4AF37;
   --gold-soft: #B89A3C;
@@ -125,6 +126,7 @@ svg { display: block; }
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  color: var(--cream);
 }
 .logo img {
   height: 32px;
@@ -319,6 +321,11 @@ section h1, section h2, section h3 { font-family: var(--font-display); line-heig
   border-radius: var(--radius-lg);
   padding: 1.25rem;
 }
+section.band-cream .card {
+  background: #FFFFFF;
+  color: var(--navy);
+  border-color: rgba(10, 25, 47, .18);
+}
 .card h3, .panel h3 { font-family: var(--font-display); margin: .25rem 0 .5rem; }
 .card p, .panel p { margin: .4rem 0; }
 
@@ -342,6 +349,7 @@ section h1, section h2, section h3 { font-family: var(--font-display); line-heig
   color: var(--ink-faint);
   max-width: 70ch;
 }
+section.band-cream .map-note { color: var(--ink-faint-cream); }
 
 /* ---------- Portfolio gallery ---------- */
 .gallery {
@@ -484,6 +492,7 @@ section h1, section h2, section h3 { font-family: var(--font-display); line-heig
   .hero-copy .lead { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 

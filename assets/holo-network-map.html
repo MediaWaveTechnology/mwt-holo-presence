@@ -103,7 +103,7 @@ table.ports td:first-child{color:var(--cy2);width:64px}
 </style>
 </head>
 <body>
-<div id="stage">
+<main id="stage">
  <canvas id="gl"></canvas>
  <div id="labels"></div>
 
@@ -123,7 +123,7 @@ table.ports td:first-child{color:var(--cy2);width:64px}
 
  <div class="hud side">
   <div class="card">
-   <h3>DEVICES</h3>
+   <h2>DEVICES</h2>
    <div class="stats">
     <div class="stat"><div class="n" id="nOn" style="color:var(--g)">-</div><div class="k">ONLINE</div></div>
     <div class="stat"><div class="n" id="nOff">-</div><div class="k">ASLEEP</div></div>
@@ -131,7 +131,7 @@ table.ports td:first-child{color:var(--cy2);width:64px}
    </div>
   </div>
   <div class="card">
-   <h3>ALERTS</h3>
+   <h2>ALERTS</h2>
    <div id="alerts"></div>
   </div>
  </div>
@@ -147,7 +147,7 @@ table.ports td:first-child{color:var(--cy2);width:64px}
  </div>
  <div class="hud hint">drag to orbit · scroll to zoom · click a node</div>
  <div id="err">WebGL isn't available in this browser, so the 3D map can't render.</div>
-</div>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -566,7 +566,8 @@ function loop(){
    Data source is configurable so the VFX map is deployable as a static
    asset: the embedded snapshot renders until a HoloNet map server is
    reachable at window.__MWT_MAP_API_BASE (default 127.0.0.1:8787). */
-const API_BASE = (typeof window !== 'undefined' && window.__MWT_MAP_API_BASE
+const params = new URLSearchParams(location.search);
+const API_BASE = params.has('snapshot') ? '' : (typeof window !== 'undefined' && window.__MWT_MAP_API_BASE
   ? String(window.__MWT_MAP_API_BASE).replace(/\/+$/, '')
   : 'http://127.0.0.1:8787');
 
@@ -576,8 +577,9 @@ loop();
 (async function live(){
  if(location.protocol==='file:')return;
  try{
-  const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
   const base=(API_BASE||'').replace(/\/+$/,'');
+  if(!base)return;
+  const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
   const r=await fetch(base+'/api/topology',{signal:ac.signal,cache:'no-store'});
   if(!r.ok)return;const j=await r.json();if(!j||!Array.isArray(j.devices))return;
   apply(j);

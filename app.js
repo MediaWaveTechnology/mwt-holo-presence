@@ -88,44 +88,6 @@
       panelEl.className = 'val' + (s.panel === 'LIVE' ? ' live' : ' stale');
     }
     updateRENState('smooth');
-
-    // ---- HoloNet map state ----
-    // The topology map is an iframe into the VFX-owned map. Its header
-    // mirrors a LIVE/stale panel. We give the page a small refresh hint on
-    // intersection so teams know to refresh the parent viewport.
-    const mapFrame = document.querySelector('.map-view iframe');
-    const mapNote = document.querySelector('.map-note');
-    if (mapFrame && mapNote) {
-      const hdr = mapFrame.contentDocument && mapFrame.contentDocument.querySelector('h1');
-      if (hdr) {
-        const sw = new IntersectionObserver(function () {
-          mapNote.textContent = 'Map viewport refreshed — press F5 in the map tab to re-pull live data.';
-          setTimeout(function () {
-            mapNote.textContent = 'This viewport reads the local HoloNet map server (localhost:8787).';
-          }, 4000);
-        }, { rootMargin: '0px 0px -40% 0px' });
-        sw.observe(mapFrame);
-      }
-    }
-  }
-
-  // ---- Smooth scroll for anchor links (fallback for older UA) ----
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      const href = a.getAttribute('href');
-      if (href === '#') return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // Seed anytime the user resizes the presence portraits to keep them crisp.
-  if (window.ResizeObserver) {
-    const ro = new ResizeObserver(function () { /* no-op: portraits are fixed size */ });
-    ro.observe(document.body);
   }
 
   bindPresence();

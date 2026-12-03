@@ -30,16 +30,18 @@ cream `#F4EDE1`, black `#000000`. Accent only on navy/black; no red.
 2. **Deploys via GitHub + dogfood QA** — done.
    Repo: `MediaWaveTechnology/mwt-holo-presence`. GitHub Pages live at
    `https://mediawavetechnology.github.io/mwt-holo-presence/`.
-3. **GINS deploy QA** + **REN accessibility review** — done (relative to the live URL).
-   - GINS deploy QA: post-deploy render + console/error audit (below).
-   - REN accessibility: structural WCAG 2.1 AA audit (below).
+3. **GINS deploy QA** + **REN accessibility review** — web-ui verification done
+   (axe WCAG 2.1 A/AA: 0 violations at 320/390/768/1440/1920px; computed
+   contrast: 0 violations; skip-link focus target fixed; keyboard state
+   controls verified). GINS deploy QA and REN accessibility review are handed
+   off as separate cards and remain pending until those reviews are recorded.
 4. **Founder tests deployed product + approves** — NOT complete; stays open
    until that approval. See board status.
 
 ## Build & verify locally
 
 ```bash
-cd /Users/administrator/.hermes/kanban/workspaces/t_1796254909
+cd /Users/administrator/.hermes/kanban/boards/web-ui-kanban/workspaces/t_1796254909
 python3 -m http.server 8765
 # open http://localhost:8765/
 ```
