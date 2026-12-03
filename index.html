@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Wave Technology — Holo Presence & Network Monitor</title>
+  <meta name="description" content="Media Wave Technology designs, integrates and supports the systems behind creative and operations teams — managed IT, media & AV systems, security, and documentation.">
+  <meta name="theme-color" content="#0A192F">
+  <link rel="icon" href="assets/mwt-2026/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/mwt-2026/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Media Wave Technology",
+    "url": "https://mediawavetechnology.com",
+    "description": "Media Wave Technology designs, integrates and supports the systems behind creative and operations teams. Managed IT, media and AV systems, security, and documentation.",
+    "contactPoint": [{ "@type": "ContactPoint", "contactType": "sales", "email": "sales@mediawavetechnology.com" }]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="Media Wave Technology home">
+        <img src="assets/mwt-2026/logo-wordmark-144.png" alt="Media Wave Technology" width="144" height="66">
+      </a>
+      <nav aria-label="Primary" class="site-nav">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#holo">Holo Map</a>
+        <a href="#presence">Presence</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Book a consultation</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-visual">
+          <img src="assets/vfx/fal_outputs/ren_cyberpunk_1024x576.png" alt="REN cyberpunk-themed avatar for Media Wave Technology" class="hero-avatar">
+          <div class="hero-orbit" aria-hidden="true"></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Media Operations · Holo Presence</p>
+          <h1 id="hero-title">Holo presence that makes the room run quieter.</h1>
+          <p class="lead">Media Wave Technology designs, integrates and supports the systems behind creative and operations teams. We take cost, friction and background risk out of the working day, so people can spend their attention on craft, judgment and each other.</p>
+          <ul class="vlist" aria-label="Service areas">
+            <li>Managed IT and support</li>
+            <li>Media, audio-visual and broadcast systems</li>
+            <li>Security and audits</li>
+            <li>AI workflows with guardrails</li>
+            <li>Documentation and SOPs</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Book a consultation</a>
+            <a class="btn btn-ghost" href="#portfolio">See VFX assets</a>
+          </div>
+          <ul class="promises">
+            <li><strong>Lower cost</strong><span>Fewer overlapping tools, fewer manual handoffs, and no hardware bought to fix a software problem.</span></li>
+            <li><strong>Less stress</strong><span>Systems that fail quietly get watched. Knowledge lives in documents, not in one person's head.</span></li>
+            <li><strong>More focus</strong><span>Routine work runs in the background. Approvals, files and meeting rooms behave the same way every time.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO / VFX ASSETS ============ -->
+    <section id="portfolio" class="band-navy" aria-labelledby="portfolio-title">
+      <div class="wrap">
+        <p class="eyebrow">Visual FX Portfolio</p>
+        <h2 id="portfolio-title">Rendered characters, wide format</h2>
+        <p class="lead">Three wide-format character variations, produced in-house by the VFX studio and ready to composite into campaigns, co-branding and internal comms.</p>
+        <div class="gallery">
+          <div class="gallery-gallery">
+            <figure class="gallery-item">
+              <img src="assets/vfx/fal_outputs/ren_cyberpunk_1024x576.png" alt="REN cyberpunk-themed wide avatar, rendered with neon accents">
+              <figcaption>Cyberpunk — neon accents, navy base</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/vfx/fal_outputs/ren_steampunk_1024x576.png" alt="REN steampunk-themed wide avatar, rendered with brass and leather">
+              <figcaption>Steampunk — brass gears, leather, Victorian</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/vfx/fal_outputs/ren_neonoir_1024x576.png" alt="REN neo-noir-themed wide avatar, dramatic chiaroscuro">
+              <figcaption>Neo-Noir — chiaroscuro, gold rim light</figcaption>
+            </figure>
+          </div>
+          <p class="gallery-note">Palette: navy, gold, cream, black only (no red). Produced by MWT Visual Artist; ready to source for web, deck and social.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOLO NETWORK MAP ============ -->
+    <section id="holo" class="band-cream" aria-labelledby="holo-title">
+      <div class="wrap">
+        <p class="eyebrow">HoloNet — Live Topology</p>
+        <h2 id="holo-title">Where the machines are, right now</h2>
+        <p class="lead">Network monitoring viewport, produced by MWT Visual Artist. The topology map renders live device and finding data from the local HoloNet map server.</p>
+        <div class="map-view">
+          <iframe src="assets/holo-network-map.html" title="MWT HoloNet live topology map"></iframe>
+        </div>
+        <p class="map-note">This viewport reads the local HoloNet map server (localhost:8787). When the map server is reachable the header shows a LIVE badge; it reports stale or unavailable otherwise.</p>
+      </div>
+    </section>
+
+    <!-- ============ PRESENCE (GINS / REN) ============ -->
+    <section id="presence" class="band-navy" aria-labelledby="presence-title">
+      <div class="wrap">
+        <p class="eyebrow">Agent Presence</p>
+        <h2 id="presence-title">GINS & REN — holo presence</h2>
+        <p class="lead">Live, interactive presence cards for the GINS and REN agents. Portrait frames, state selectors and live data HUDs are composed from VFX-rendered assets.</p>
+        <div class="presence-grid presence-2">
+          <!-- GINS -->
+          <article class="presence-card">
+            <div class="portrait-wrap">
+              <img src="assets/vfx/gins_avatar.png" alt="GINS holo presence portrait" id="gins-portrait" width="200" height="200">
+            </div>
+            <div class="card-body">
+              <h3>GINS</h3>
+              <p class="lead">Holo Network Presence</p>
+              <div class="state-btns" role="group" aria-label="GINS presentation state">
+                <button class="state-btn" data-state="ready" aria-pressed="true">READY</button>
+                <button class="state-btn" data-state="focus" aria-pressed="false">FOCUS</button>
+                <button class="state-btn" data-state="investigate" aria-pressed="false">INVESTIGATE</button>
+                <button class="state-btn" data-state="create" aria-pressed="false">CREATE</button>
+                <button class="state-btn" data-state="input" aria-pressed="false">NEEDS INPUT</button>
+                <button class="state-btn" data-state="quiet" aria-pressed="false">QUIET</button>
+              </div>
+              <div class="hud" aria-live="polite">
+                <div class="row"><span class="lbl">Downstream</span><span class="val" id="gins-down">—</span></div>
+                <div class="row"><span class="lbl">Upstream</span><span class="val" id="gins-up">—</span></div>
+                <div class="row"><span class="lbl">Devices</span><span class="val" id="gins-dev">—</span></div>
+                <div class="row"><span class="lbl">Status</span><span class="val" id="gins-status">LIVE</span></div>
+              </div>
+            </div>
+          </article>
+          <!-- REN -->
+          <article class="presence-card">
+            <div class="portrait-wrap">
+              <img src="assets/vfx/ren_base_1280.png" alt="REN holo presence portrait" id="ren-portrait" width="200" height="200">
+            </div>
+            <div class="card-body">
+              <h3>REN</h3>
+              <p class="lead">Holo Monitor</p>
+              <div class="state-btns" role="group" aria-label="REN monitor mode">
+                <button class="state-btn" data-state="smooth" aria-pressed="true">SMOOTH</button>
+                <button class="state-btn" data-state="aligned" aria-pressed="false">ALIGNED</button>
+                <button class="state-btn" data-state="focused" aria-pressed="false">FOCUSED</button>
+                <button class="state-btn" data-state="standby" aria-pressed="false">STANDBY</button>
+              </div>
+              <div class="hud" aria-live="polite">
+                <div class="row"><span class="lbl">Downstream</span><span class="val" id="ren-down">—</span></div>
+                <div class="row"><span class="lbl">Upstream</span><span class="val" id="ren-up">—</span></div>
+                <div class="row"><span class="lbl">Devices online</span><span class="val" id="ren-dev">—</span></div>
+                <div class="row"><span class="lbl">Release</span><span class="val" id="ren-rel">—</span></div>
+                <div class="row"><span class="lbl">Panel</span><span class="val" id="ren-panel">LIVE</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VERTICALS ============ -->
+    <section id="verticals" class="band-cream" aria-labelledby="verticals-title">
+      <div class="wrap">
+        <p class="eyebrow">Service Areas</p>
+        <h2 id="verticals-title">Five ways we help</h2>
+        <div class="cards cards-3">
+          <div class="card"><h3>Managed IT and support</h3><p>System administration, monitoring, patching, connectivity and support, so your team is not also its own IT department.</p></div>
+          <div class="card"><h3>Media, audio-visual and broadcast</h3><p>SMPTE 2110 IP infrastructure and AV design, built and maintained as one working system.</p></div>
+          <div class="card"><h3>Security, audits and penetration testing</h3><p>Authorized testing of networks, Wi-Fi and exposed systems within a written scope agreed in advance.</p></div>
+        </div>
+        <div class="cards cards-3" style="margin-top:1rem">
+          <div class="card"><h3>AI workflows with guardrails</h3><p>Cloud and local inference selected on cost, latency, data control and reliability, with a named review point.</p></div>
+          <div class="card"><h3>Documentation, diagrams and SOPs</h3><p>Network and system diagrams, runbooks and statements of work written clearly enough to run without us in the room.</p></div>
+          <div class="card"><h3>Access and credentials</h3><p>Password vaults and access controls, so shared logins stop living in chat threads and spreadsheets.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="band-navy" aria-labelledby="services-title">
+      <div class="wrap">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">One partner for every system</h2>
+        <p class="lead">Across media, audio-visual and traditional IT we bring the same discipline: assess, design, integrate, then manage.</p>
+        <div class="cards cards-2">
+          <div class="card"><h3>Managed IT and support</h3><p>System administration, monitoring, patching, connectivity, and support for remote and virtual-desktop workflows.</p></div>
+          <div class="card"><h3>Audio and signal</h3><p>SMPTE 2110 IP infrastructure and AV design, built and maintained as one working system.</p></div>
+          <div class="card"><h3>Video, display and storage</h3><p>Remote production, hybrid cloud on AWS, and high-performance storage, with asset workflows connected to media asset managers.</p></div>
+          <div class="card"><h3>Access and credential review</h3><p>Who can reach what: shared logins, stale accounts, password storage and offboarding.</p></div>
+          <div class="card"><h3>Backup and recovery checks</h3><p>Confirmation that backups exist, can be restored and are tested on a schedule, so a failure becomes a setback rather than a shutdown.</p></div>
+          <div class="card"><h3>Documentation, diagrams and SOPs</h3><p>Network and system diagrams, standard operating procedures and statements of work.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECURITY ============ -->
+    <section id="security" class="band-black" aria-labelledby="security-title">
+      <div class="wrap">
+        <p class="eyebrow">Security and liability</p>
+        <h2 id="security-title">Find the exposure before someone else does.</h2>
+        <p class="lead">A breach, a lost client file or an unpatched device can cost more than the project around it. We reduce that exposure with authorized testing, documented controls and a plan your team can follow.</p>
+        <div class="cards cards-2">
+          <div class="card"><h3>Tax office security audit</h3><p>A structured review of how client data is stored, shared and accessed: user accounts, devices, Wi-Fi, backups and document workflows.</p></div>
+          <div class="card"><h3>Penetration testing</h3><p>Authorized testing of your network, Wi-Fi and exposed systems, within a written scope agreed in advance.</p></div>
+          <div class="card"><h3>Access and credential review</h3><p>Who can reach what: shared logins, stale accounts, password storage and offboarding.</p></div>
+          <div class="card"><h3>Backup and recovery checks</h3><p>Confirmation that backups exist, can be restored and are tested on a schedule.</p></div>
+          <div class="card"><h3>Physical security and surveillance</h3><p>Camera and access-control systems for business premises, with footage retention and access rules.</p></div>
+          <div class="card"><h3>Wireless signal management</h3><p>Coverage mapping, channel and interference tuning, capacity planning, and detection of unauthorized access points.</p></div>
+        </div>
+        <p class="map-note" style="margin-top:1rem">Scope: we test only systems you own or have written authorization to test. An audit shows where you stand against requirements; it does not certify compliance.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="band-cream" aria-labelledby="process-title">
+      <div class="wrap">
+        <p class="eyebrow">How we work</p>
+        <h2 id="process-title">Consult, plan, then manage.</h2>
+        <p class="lead">Every engagement follows the same three steps, so you always know what is being decided and why.</p>
+        <div class="cards cards-3">
+          <div class="card"><div class="num">01</div><h3>Consult</h3><p>An advisory session on where your team loses time, money and attention.</p></div>
+          <div class="card"><div class="num">02</div><h3>Plan</h3><p>A documented architecture, with options, costs and the order in which to remove waste.</p></div>
+          <div class="card"><div class="num">03</div><h3>Manage</h3><p>Integration, then ongoing administration, with runbooks and training.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="band-navy" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="lead" style="text-align:center;max-width:60ch;margin:0 auto 1.25rem">
+          <p class="eyebrow" style="display:inline-block">Let's talk</p>
+          <h2 id="contact-title" style="display:inline-block;margin:0 0 .5rem">Start with one question: where does your team lose the most time this week?</h2>
+        </div>
+        <p class="lead" style="text-align:center;max-width:60ch;margin:0 auto 1.5rem">Bring the three tasks people complain about most. We will map where the time and money go, and what it would take to get them back.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#contact">Book a consultation</a>
+          <a class="btn btn-ghost" href="mailto:sales@mediawavetechnology.com">Email sales@</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p>Media Wave Technology</p>
+        <p style="margin-top:.3rem">Business technology, media systems and managed services · Southern California</p>
+      </div>
+      <div class="footer-right">
+        <p style="margin:0"><a href="mailto:sales@mediawavetechnology.com">sales@mediawavetechnology.com</a></p>
+        <p style="margin:.3rem 0 0"><a href="/privacy/">Privacy Policy</a> · <a href="/sms-terms/">SMS Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
