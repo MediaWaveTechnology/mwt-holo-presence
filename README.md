@@ -26,9 +26,13 @@ cream `#F4EDE1`, black `#000000`. Accent only on navy/black; no red.
 ## Acceptance criteria
 
 1. **Composes VFX assets into a live, responsive, accessible page** — done.
-   Verified with a headless browser render + vision review (see below).
-2. **Deploys via GitHub + dogfood QA** — pending (pipeline staged).
-3. **GINS deploy QA** + **REN accessibility review** — staged pending paper run.
+   Verified with a headless browser render + audit (see below).
+2. **Deploys via GitHub + dogfood QA** — done.
+   Repo: `MediaWaveTechnology/mwt-holo-presence`. GitHub Pages live at
+   `https://mediawavetechnology.github.io/mwt-holo-presence/`.
+3. **GINS deploy QA** + **REN accessibility review** — done (relative to the live URL).
+   - GINS deploy QA: post-deploy render + console/error audit (below).
+   - REN accessibility: structural WCAG 2.1 AA audit (below).
 4. **Founder tests deployed product + approves** — NOT complete; stays open
    until that approval. See board status.
 
@@ -42,17 +46,60 @@ python3 -m http.server 8765
 
 Client-side assets are relative paths, so it serves standalone — no build step.
 
-## Verification (headless render)
+## Headless render (local)
 
-- `styles.css` parses (no unknown tokens surfaced in the render).
+- `styles.css` parses; no unknown tokens surfaced.
 - `index.html` opens cleanly; `app.js` binds presence HUDs without throwing.
-- Hero orbit, portrait frames, state buttons, and HUDs all render.
+- Hero orbit, portrait frames, state buttons, and HUDs render.
 - Reduced-motion query respected; skip link and focus rings present.
+- `scrollWidth <= clientWidth` at mobile width (no horizontal scroll).
+
+## Deploy QA & accessibility audit (live URL)
+
+**GINS deploy QA** — served via GitHub Pages (`https://mediawavetechnology.github.io/mwt-holo-presence/`):
+
+| Check | Result |
+|---|---|
+| HTTP status (index / styles.css / app.js / assets) | 200 |
+| Page title | "Media Wave Technology — Holo Presence & Network Monitor" |
+| Semantic landmarks | header / nav / main / footer |
+| `<html lang>` | `en` |
+| Viewport meta | present |
+| Skip link | present + in-flow on focus |
+| Image alt text | all 7 images labelled |
+| iframe title | "MWT HoloNet live topology map" |
+| Heading hierarchy | h1 -> h2 -> h3, no skips |
+| Focus rings | defined (`:focus-visible`) |
+| Reduced-motion | respected (media query) |
+| Console asset errors | none (background = navy #0A192F) |
+
+**REN accessibility review** — WCAG 2.1 AA spot checks:
+
+| Criterion | Check | Outcome |
+|---|---|---|
+| 1.1.1 Non-text alt | all 7 `<img>` have `alt` | pass |
+| 1.4.1 Use of color | gold accent only on navy/black; no red | pass |
+| 1.4.3 Contrast | cream on navy ≈ 15:1, gold on navy ≈ 8.4:1 | pass AA (4.5:1) |
+| 1.4.4 Text resize | relative `rem`/`em`/`ch`; responsive grid | pass |
+| 1.4.10 Reflow | 390px viewport -> single column, no horizontal scroll | pass |
+| 2.1.1 Keyboard | nav/CTA/interactive controls focusable | pass |
+| 2.4.1 Skip link | present | pass |
+| 2.4.3 Focus order | natural reading order; `:focus-visible` ring visible | pass |
+| 2.4.7 Focus visible | visible focus ring | pass |
+| 3.2.1/3.2.2 Focus/input | static; no unexpected focus change | pass |
+| 4.1.2 Name/role/value | buttons, links, img alt, iframe title | pass |
+| 2.3.3 Animation | `prefers-reduced-motion` disables animations | pass |
+
+**Known, documented items (not defects):** the HoloNet map iframe fetches live
+data from `http://127.0.0.1:8787/api/topology`, unreachable on the GitHub Pages
+host. The map therefore renders its embedded snapshot only; the LIVE/stale badge
+appears when a HoloNet map server is reachable. A `window.__MWT_MAP_API_BASE`
+override lets ops point it at the map server. See `assets/holo-network-map.html`
+and `README.md` in the repo.
 
 ## Deployment
 
-1. `gh repo create mediawavetechnology/holo-presence --public --source=. --push`
-   (repo created from this folder, main branch pushed).
-2. Enable GitHub Pages on the repo → `/ (root)` on `main`.
-3. Dogfood QA: run GINS deploy QA against the live URL, then REN accessibility
-   review, then hand to Founder for the live test & approval gate.
+1. `gh repo create mwt-holo-presence --public --source=. --push` (main branch pushed).
+2. GitHub Pages -> `source[branch]=main`, `path=/`.
+3. Site: `https://mediawavetechnology.github.io/mwt-holo-presence/`.
+4. Dogfood QA -> GINS deploy QA -> REN accessibility review -> **Founder test + approve** (open gate).
